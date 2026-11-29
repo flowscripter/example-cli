@@ -1,9 +1,9 @@
 # example-cli
 
-[![version](https://img.shields.io/github/v/release/flowscripter/example-cli?sort=semver)](https://github.com/flowscripter/example-cli/releases)
-[![build](https://img.shields.io/github/actions/workflow/status/flowscripter/example-cli/release-bun-executable.yml)](https://github.com/flowscripter/example-cli/actions/workflows/release-bun-executable.yml)
-[![coverage](https://codecov.io/gh/flowscripter/example-cli/branch/main/graph/badge.svg?token=EMFT2938ZF)](https://codecov.io/gh/flowscripter/example-cli)
-[![license: MIT](https://img.shields.io/github/license/flowscripter/example-cli)](https://github.com/flowscripter/example-cli/blob/main/LICENSE)
+[![version](https://raw.githubusercontent.com/flowscripter/example-cli/badges/version.svg)](https://github.com/flowscripter/example-cli/releases)
+[![build](https://github.com/flowscripter/example-cli/actions/workflows/release-bun-executable.yml/badge.svg?branch=main)](https://github.com/flowscripter/example-cli/actions/workflows/release-bun-executable.yml)
+[![coverage](https://raw.githubusercontent.com/flowscripter/example-cli/badges/coverage.svg)](https://github.com/flowscripter/example-cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain)
+[![license](https://raw.githubusercontent.com/flowscripter/example-cli/badges/license.svg)](https://github.com/flowscripter/example-cli/blob/main/LICENSE)
 
 > Simple example CLI using
 > [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework).
