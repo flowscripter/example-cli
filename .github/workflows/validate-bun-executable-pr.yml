@@ -8,3 +8,6 @@ jobs:
   call-validate-bun-executable-pr:
     uses: flowscripter/.github/.github/workflows/validate-bun-executable-pr.yml@v1
     secrets: inherit
+    with:
+      coverage-total-min: 40
+      coverage-patch-min: 0
