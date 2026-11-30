@@ -6,7 +6,7 @@
 [![license](https://raw.githubusercontent.com/flowscripter/example-cli/badges/license.svg)](https://github.com/flowscripter/example-cli/blob/main/LICENSE)
 
 > Simple example CLI using
-> [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework).
+> [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework)
 
 <img width="600" src="./demo.svg" alt="example-cli demo screen recording">
 
