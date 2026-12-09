@@ -38,6 +38,14 @@ Via [Winget](https://github.com/microsoft/winget-cli):
 You can download and extract the binary zip files from the
 [releases](https://github.com/flowscripter/example-cli/releases) page.
 
+## Demo Commands
+
+Run `example-cli help demo` to list the commands that demonstrate
+dynamic-cli-framework features. `demo:discriminated` shows a discriminated
+complex option: run it without arguments in a terminal to be asked the shape
+kind and then only that shape's fields, or give the whole value on the command
+line, for example `demo:discriminated --shape.circle=2 --shape.kind=circle`.
+
 ## Functional Tests
 
 Refer to [functional_tests/README.md](functional_tests/README.md)

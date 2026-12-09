@@ -1,3 +1,4 @@
+import io
 import logging
 import platform
 import pexpect
@@ -16,17 +17,20 @@ class PExpectWrapper:
         self.executable = executable
         self.child = None
         self.output = None
+        self.log = None
 
-    def start(self, args=''):
+    def start(self, args='', env=None):
         assert self.child is None
 
         cmd = self.executable
         if args:
             cmd = cmd + ' ' + args
         if IS_WINDOWS:
-            self.child = PopenSpawn(cmd, encoding='utf-8', timeout=30)
+            self.child = PopenSpawn(cmd, encoding='utf-8', timeout=30, env=env)
         else:
-            self.child = pexpect.spawn(cmd, encoding='utf-8', timeout=30)
+            self.child = pexpect.spawn(cmd, encoding='utf-8', timeout=30, env=env)
+        self.log = io.StringIO()
+        self.child.logfile_read = self.log
 
     def expect(self, message):
         assert self.child is not None
@@ -61,6 +65,7 @@ class PExpectWrapper:
             if exit_status is None:
                 exit_status = self.child.signalstatus or -1
 
-        self.output = self.child.before.split('\n') if self.child.before else []
+        transcript = self.log.getvalue()
+        self.output = transcript.split('\n') if transcript else []
 
         return exit_status
