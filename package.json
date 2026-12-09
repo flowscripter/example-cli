@@ -24,7 +24,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@flowscripter/dynamic-cli-framework": "^12.2.22",
+    "@flowscripter/dynamic-cli-framework": "^12.2.23",
     "@flowscripter/dynamic-cli-framework-api": "^5.1.18",
     "@flowscripter/dynamic-plugin-framework": "2.3.12",
     "highlight.js": "^11.12.0",
