@@ -2,6 +2,7 @@ import { type Context, type GroupCommand } from "@flowscripter/dynamic-cli-frame
 import printing from "./printing.ts";
 import prompting from "./prompting.ts";
 import argParsing from "./arg-parsing.ts";
+import discriminated from "./discriminated.ts";
 import configuration from "./configuration.ts";
 import completion from "./completion.ts";
 import banners from "./banners.ts";
@@ -15,6 +16,7 @@ const demo: GroupCommand = {
     printing,
     prompting,
     argParsing,
+    discriminated,
     configuration,
     completion,
     banners,
