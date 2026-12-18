@@ -24,8 +24,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@flowscripter/dynamic-cli-framework": "^12.3.4",
-    "@flowscripter/dynamic-cli-framework-api": "^5.2.2",
+    "@flowscripter/dynamic-cli-framework": "^12.4.0",
+    "@flowscripter/dynamic-cli-framework-api": "^5.2.3",
     "@flowscripter/dynamic-plugin-framework": "2.4.0",
     "highlight.js": "^11.13.0",
     "prettier": "^3.10.3"
@@ -37,6 +37,6 @@
     "oxlint": "1.98.0"
   },
   "peerDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
