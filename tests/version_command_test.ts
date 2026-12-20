@@ -17,7 +17,7 @@ import { describe, expect, test } from "bun:test";
 
 const PROJECT_ROOT = path.join(import.meta.dir, "..");
 
-function runCli(args: string[]): { exitCode: number; stdout: string; stderr: string } {
+function runCli(args: string[]): { exitCode: number | null; stdout: string; stderr: string } {
   const result = Bun.spawnSync([process.execPath, "run", "index.ts", ...args], {
     cwd: PROJECT_ROOT,
     stdin: "ignore",
