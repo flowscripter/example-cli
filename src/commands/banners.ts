@@ -11,11 +11,14 @@ import {
 
 const banners: SubCommand = {
   name: "banners",
-  description: "Demonstrates chisel font ASCII banner and ASCII banner subtitle",
+  description:
+    "Demonstrates chisel font ASCII banner and ASCII banner subtitle",
   options: [],
   positionals: [],
   execute: async (context: Context, _argumentValues: Values): Promise<void> => {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
     const asciiBannerService = context.getServiceById(
       ASCII_BANNER_GENERATOR_SERVICE_ID,
     ) as AsciiBannerGeneratorService;

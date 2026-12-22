@@ -18,7 +18,8 @@ import packageJson from "../package.json";
 // "upgrade-check-result" entry that DefaultUpgradeService.getCachedUpgradeCheckResult() reads -
 // the same entry refreshUpgradeCheckCache() would have written from a prior run.
 const PROJECT_ROOT = path.join(import.meta.dir, "..");
-const UPGRADE_SERVICE_ID = "@flowscripter/dynamic-cli-framework/upgrade-service";
+const UPGRADE_SERVICE_ID =
+  "@flowscripter/dynamic-cli-framework/upgrade-service";
 
 let homeDir: string;
 
@@ -71,7 +72,9 @@ describe("Banner upgrade hint (dynamic-cli-framework #141)", () => {
 
     const { stderr } = runCli();
 
-    const versionLine = stderr.split("\n").find((line) => line.includes("version:"));
+    const versionLine = stderr
+      .split("\n")
+      .find((line) => line.includes("version:"));
     expect(versionLine).toBeDefined();
     expect(versionLine).toContain(
       `version: ${packageJson.version} (99.0.0 available, run 'example-cli upgrade')`,
@@ -83,7 +86,9 @@ describe("Banner upgrade hint (dynamic-cli-framework #141)", () => {
 
     const { stderr } = runCli();
 
-    const versionLine = stderr.split("\n").find((line) => line.includes("version:"));
+    const versionLine = stderr
+      .split("\n")
+      .find((line) => line.includes("version:"));
     expect(versionLine).toBeDefined();
     expect(versionLine).not.toContain("available");
     expect(versionLine).toContain(`version: ${packageJson.version}`);
