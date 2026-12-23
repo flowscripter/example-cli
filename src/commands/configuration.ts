@@ -15,8 +15,12 @@ const configuration: SubCommand = {
   options: [],
   positionals: [],
   async execute(context: Context, _argumentValues: Values): Promise<void> {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
-    const keyValueService = context.getServiceById(KEY_VALUE_SERVICE_ID) as KeyValueService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
+    const keyValueService = context.getServiceById(
+      KEY_VALUE_SERVICE_ID,
+    ) as KeyValueService;
 
     // --- Key-Value Storage ---
     await printerService.print("--- Key-Value Storage ---\n");

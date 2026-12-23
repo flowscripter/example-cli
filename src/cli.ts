@@ -7,14 +7,22 @@ import {
   SyntaxHighlighterServiceProvider,
   TreePrinterServiceProvider,
 } from "@flowscripter/dynamic-cli-framework";
-import { SupportedArch, SupportedOs } from "@flowscripter/dynamic-cli-framework-api";
+import {
+  SupportedArch,
+  SupportedOs,
+} from "@flowscripter/dynamic-cli-framework-api";
 import demo from "./commands/demo.ts";
 import packageJson from "../package.json";
 import path from "node:path";
 import os from "node:os";
 
 export async function cli(): Promise<void> {
-  const pluginsDir = path.join(os.homedir(), ".examplecli", "plugins", "node_modules");
+  const pluginsDir = path.join(
+    os.homedir(),
+    ".examplecli",
+    "plugins",
+    "node_modules",
+  );
 
   await launchMultiCommandCLI(
     [demo],
