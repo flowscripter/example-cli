@@ -15,13 +15,19 @@ const image: SubCommand = {
   options: [],
   positionals: [],
   execute: async (context: Context, _argumentValues: Values): Promise<void> => {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
     const imagePrinterService = context.getServiceById(
       IMAGE_PRINTER_SERVICE_ID,
     ) as ImagePrinterService;
 
     const imageBuffer = await Bun.file(logoAsset).bytes();
-    const imageOutput = await imagePrinterService.image(imageBuffer, 25, "#FFFFFF");
+    const imageOutput = await imagePrinterService.image(
+      imageBuffer,
+      25,
+      "#FFFFFF",
+    );
     await printerService.print(imageOutput + "\n");
   },
 };

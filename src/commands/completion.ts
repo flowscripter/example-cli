@@ -16,8 +16,12 @@ const completion: SubCommand = {
   options: [],
   positionals: [],
   execute: async (context: Context, _argumentValues: Values): Promise<void> => {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
-    const completionService = context.getServiceById(COMPLETION_SERVICE_ID) as CompletionService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
+    const completionService = context.getServiceById(
+      COMPLETION_SERVICE_ID,
+    ) as CompletionService;
 
     const bootstrapScript = completionService.getBootstrapScript(
       ShellType.BASH,

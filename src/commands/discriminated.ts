@@ -67,14 +67,21 @@ const discriminated: SubCommand = {
     {
       exampleArguments:
         "--shape.kind=rectangle --shape.rectangle.width=3 --shape.rectangle.height=4",
-      description: "A complex group, with the optional label taking its default",
-      output: ['Shape: {"kind":"rectangle","rectangle":{"width":3,"height":4,"label":"box"}}'],
+      description:
+        "A complex group, with the optional label taking its default",
+      output: [
+        'Shape: {"kind":"rectangle","rectangle":{"width":3,"height":4,"label":"box"}}',
+      ],
     },
   ],
   async execute(context: Context, argumentValues: Values): Promise<void> {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
 
-    await printerService.print(`Shape: ${JSON.stringify(argumentValues["shape"])}\n`);
+    await printerService.print(
+      `Shape: ${JSON.stringify(argumentValues["shape"])}\n`,
+    );
   },
 };
 

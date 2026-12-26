@@ -34,11 +34,14 @@ async function sleep(seconds: number): Promise<void> {
 
 const printing: SubCommand = {
   name: "printing",
-  description: "Demonstrates printer, tree, table, data dump, and banner output features",
+  description:
+    "Demonstrates printer, tree, table, data dump, and banner output features",
   options: [],
   positionals: [],
   execute: async (context: Context, _argumentValues: Values): Promise<void> => {
-    const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+    const printerService = context.getServiceById(
+      PRINTER_SERVICE_ID,
+    ) as PrinterService;
     const asciiBannerGenerator = context.getServiceById(
       ASCII_BANNER_GENERATOR_SERVICE_ID,
     ) as AsciiBannerGeneratorService;
@@ -128,10 +131,18 @@ const printing: SubCommand = {
     // --- Colors ---
     await printerService.print("--- Colors ---\n");
     await printerService.print(printerService.green("Green text") + "\n");
-    await printerService.print(printerService.backgroundRed("Background Red") + "\n");
-    await printerService.print(printerService.backgroundBlue("Background Blue") + "\n");
-    await printerService.print(printerService.backgroundGreen("Background Green") + "\n");
-    await printerService.print(printerService.backgroundCyan("Background Cyan") + "\n");
+    await printerService.print(
+      printerService.backgroundRed("Background Red") + "\n",
+    );
+    await printerService.print(
+      printerService.backgroundBlue("Background Blue") + "\n",
+    );
+    await printerService.print(
+      printerService.backgroundGreen("Background Green") + "\n",
+    );
+    await printerService.print(
+      printerService.backgroundCyan("Background Cyan") + "\n",
+    );
     await printerService.print(
       printerService.backgroundColor("Custom Hex Background", "#FF6600") + "\n",
     );
@@ -143,7 +154,10 @@ const printing: SubCommand = {
     // --- Hyperlink ---
     await printerService.print("--- Hyperlink ---\n");
     await printerService.print(
-      printerService.hyperlink("Flowscripter on GitHub", "https://github.com/flowscripter") + "\n",
+      printerService.hyperlink(
+        "Flowscripter on GitHub",
+        "https://github.com/flowscripter",
+      ) + "\n",
     );
 
     // --- ASCII Banner ---
@@ -208,15 +222,25 @@ const printing: SubCommand = {
     await printerService.print(hexDump + "\n");
 
     // --- Pretty Printing: JSON (built-in syntax) ---
-    await printerService.print("--- Pretty Printing: JSON (built-in syntax) ---\n");
-    const json = '{"name":"example-cli","tags":["cli","demo"],"nested":{"enabled":true,"count":3}}';
     await printerService.print(
-      syntaxHighlighterService.highlight(await prettyPrinterService.prettify(json, "json"), "json"),
+      "--- Pretty Printing: JSON (built-in syntax) ---\n",
+    );
+    const json =
+      '{"name":"example-cli","tags":["cli","demo"],"nested":{"enabled":true,"count":3}}';
+    await printerService.print(
+      syntaxHighlighterService.highlight(
+        await prettyPrinterService.prettify(json, "json"),
+        "json",
+      ),
     );
 
     // --- Pretty Printing: YAML (added syntax) ---
-    await printerService.print("--- Pretty Printing: YAML (added syntax) ---\n");
-    if (!(await prettyPrinterService.getRegisteredSyntaxes()).includes("yaml")) {
+    await printerService.print(
+      "--- Pretty Printing: YAML (added syntax) ---\n",
+    );
+    if (
+      !(await prettyPrinterService.getRegisteredSyntaxes()).includes("yaml")
+    ) {
       await prettyPrinterService.registerSyntax("yaml", yaml);
     }
     if (!syntaxHighlighterService.getRegisteredSyntaxes().includes("yaml")) {
