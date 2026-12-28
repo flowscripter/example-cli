@@ -10,3 +10,4 @@ jobs:
     with:
       coverage-total-min: 40
       coverage-patch-min: 0
+      trim: true
